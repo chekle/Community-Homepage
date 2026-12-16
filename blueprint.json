@@ -1,0 +1,58 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/uploads/community-homepage"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/community-homepage/meetups.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/chekle/Community-Homepage/main/assets/meetups.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/community-homepage/wordcamps.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/chekle/Community-Homepage/main/assets/wordcamps.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/community-homepage/campus-connect.jpg",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/chekle/Community-Homepage/main/assets/campus-connect.jpg"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/community-homepage/wapuu-pin.png",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/chekle/Community-Homepage/main/assets/wapuu-pin.png"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/community-homepage/community-welcome.html",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/chekle/Community-Homepage/main/patterns/community-welcome.html"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; $content = file_get_contents('/wordpress/wp-content/uploads/community-homepage/community-welcome.html'); $page_id = wp_insert_post(array('post_title' => 'Community Team Homepage', 'post_content' => $content, 'post_status' => 'publish', 'post_type' => 'page')); update_option('show_on_front', 'page'); update_option('page_on_front', $page_id); update_option('blogname', 'Make WordPress Community');"
+		}
+	]
+}
